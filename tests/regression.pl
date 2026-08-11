@@ -14,7 +14,10 @@ my %messages = (
 	"test_4.ini" => 'Error: test_4.ini[4]: Invalid section name',
 	"test_5.ini" => 'Error: cannot connect foo to bar',
 	"test_6.ini" => 'Error: Missing source in "Missing source and destination" section',
-	"test_7.ini" => 'Error: Missing destination in "Missing destination" section'
+	"test_7.ini" => 'Error: Missing destination in "Missing destination" section',
+	"test_9.ini" => 'Error: cannot connect capture_2 to playback_2',
+	"test10.ini" => 'Error: cannot connect capture_1 to playback_1',
+	"test11.ini" => 'Error: Missing source in "Missing right bracket " section'
 );
 
 foreach my $file (glob("*.ini")) {
