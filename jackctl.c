@@ -19,7 +19,8 @@ int usage(void){
 	fprintf(stderr,
 		"Usage: jackctl [-l] [-C] [-D] [-c <src> <dst>] [-d <src> <dst>] [-f <file>]\n"
 		"  -l              list ports\n"
-		"  -C              list all connections\n"
+		"  -L              list all connections\n"
+		"  -C              connect all\n"
 		"  -D              disconnect all\n"
 		"  -c <src> <dst>  connect src to dst\n"
 		"  -d <src> <dst>  disconnect src from dst\n"
@@ -37,13 +38,16 @@ int main(int argc, char *argv[]) {
 
 	/* Checking command line options */
 	if (argc > 1) {
-		while ((opt = getopt (argc, argv, "c:d:f:lhCD")) != -1 ) {
+		while ((opt = getopt (argc, argv, "c:d:f:lLhCD")) != -1 ) {
 			switch (opt) {
 			case 'l': 
 				action = LIST_PORTS;
 				break;
-			case 'C':
+			case 'L':
 				action = LIST_CONNECTIONS;
+				break;
+			case 'C':
+				action = CONNECT_ALL;
 				break;
 			case 'D':
 				action = DISCONNECT_ALL;
@@ -84,6 +88,9 @@ int main(int argc, char *argv[]) {
 	case LIST_PORTS:
 		list_ports();
 		break;
+	case CONNECT_ALL:
+		rc = connect_all();
+		break;
 	case DISCONNECT_ALL:
 		rc = disconnect_all();
 		break;
@@ -105,3 +112,4 @@ int main(int argc, char *argv[]) {
 	jack_client_close(client);
 	return rc;
 }
+

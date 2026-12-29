@@ -12,6 +12,7 @@
 
 int connect_ports(const char *, const char *);
 int disconnect_ports(const char *, const char *);
+int connect_all(void);
 int disconnect_all(void);
 int parse_config(char *);
 int run_config(void);
@@ -31,3 +32,4 @@ void list_ports(void);
 #define	CONNECT_ALL_AUDIO 0x09
 
 #endif /* __JACKCTL_H__ */
+

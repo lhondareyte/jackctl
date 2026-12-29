@@ -2,7 +2,7 @@
 
 ## SYNOPSIS 
 
-`jackclt` [`-c|-d src dst`] [`-f file`] [`-l`] [`-C`] [`-D`] 
+`jackctl` [`-c | -d src dst`] [`-f file`] [`-l`] [ `-L` ] [`-C`] [`-D`] 
 
 ## DESCRIPTION 
 
@@ -12,6 +12,9 @@
 
 `-l`
   list available ports
+
+`-L`
+  list all connections
 
 `-c source destination`
   connect source to destination
@@ -23,7 +26,7 @@
   connect ports from configuration file
 
 `-C`
-  list all connections
+  connect all ports
 
 `-D`
   disconnect all ports

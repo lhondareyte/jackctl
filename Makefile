@@ -26,7 +26,7 @@ man:
 test: $(PRG)
 	./jackctl -D
 	./jackctl -f tests/test_8.ini
-	./jackctl -C
+	./jackctl -L
 	cd tests && ./regression.pl
 
 clean:

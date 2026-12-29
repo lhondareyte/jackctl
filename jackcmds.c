@@ -119,3 +119,34 @@ int disconnect_all(void) {
 		rc = EXIT_FAILURE;
 	return rc;
 }
+
+int connect_all(void) {
+	const char **i_ports;
+	const char **o_ports;
+	const char **port;
+
+	/* AUDIO ports */
+	i_ports = jack_get_ports(client, NULL, JACK_DEFAULT_AUDIO_TYPE, JackPortIsInput);
+	o_ports = jack_get_ports(client, NULL, JACK_DEFAULT_AUDIO_TYPE, JackPortIsOutput);
+
+	if (i_ports && o_ports) {
+		for (int i = 0; (i_ports[i] != NULL) && (o_ports[i] != NULL); i++) {
+			connect_ports(o_ports[i], i_ports[i]);
+		}
+	}
+
+	/* MIDI ports */
+	i_ports = jack_get_ports(client, NULL, JACK_DEFAULT_MIDI_TYPE, JackPortIsInput);
+	o_ports = jack_get_ports(client, NULL, JACK_DEFAULT_MIDI_TYPE, JackPortIsOutput);
+
+	if (i_ports && o_ports) {
+		for (int i = 0; (i_ports[i] != NULL) && (o_ports[i] != NULL); i++) {
+			connect_ports(o_ports[i], i_ports[i]);
+		}
+	}
+
+	jack_free(i_ports);
+	jack_free(o_ports);
+	return 0;
+}
+

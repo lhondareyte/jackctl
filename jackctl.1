@@ -1,7 +1,7 @@
 .nh
 .TH JACKCTL 1
 .SH SYNOPSIS
-\fBjackclt\fR [\fB-c|-d src dst\fR] [\fB-f file\fR] [\fB-l\fR] [\fB-C\fR] [\fB-D\fR]
+\fBjackctl\fR [\fB-c | -d src dst\fR] [\fB-f file\fR] [\fB-l\fR] [ \fB-L\fR ] [\fB-C\fR] [\fB-D\fR]
 
 .SH DESCRIPTION
 \fBjackctl\fR is a command line interface to manage ports connections on JACK audio server. It can be used to connect JACK ports in batch mode.
@@ -9,6 +9,10 @@
 .SH OPTIONS
 \fB-l\fR
   list available ports
+
+.PP
+\fB-L\fR
+  list all connections
 
 .PP
 \fB-c source destination\fR
@@ -24,7 +28,7 @@
 
 .PP
 \fB-C\fR
-  list all connections
+  connect all ports
 
 .PP
 \fB-D\fR

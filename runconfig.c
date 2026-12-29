@@ -147,3 +147,4 @@ int run_config(void) {
 		rc = EXIT_FAILURE;
 	return rc;
 }
+

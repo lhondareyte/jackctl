@@ -8,7 +8,8 @@ for scripting connections in kiosk-mode applications.
 ```sh
 Usage: jackctl [-l] [-C] [-D] [-c <src> <dst>] [-d <src> <dst>] [-f <file>]
   -l              list all ports
-  -C              list all connections
+  -L              list all connections
+  -C              connect all 
   -D              disconnect all 
   -c <src> <dst>  connect src to dst
   -d <src> <dst>  disconnect src from dst
@@ -78,3 +79,4 @@ jackctl -f /etc/jackctl.d/aeolus.ini
 # License
 
 GPLV2 or later (or same as JACK audio server)
+
