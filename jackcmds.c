@@ -109,7 +109,7 @@ int disconnect_all(void) {
 		connections = jack_port_get_all_connections(client, jack_port_by_name(client, ports[i]));
 		if (connections != NULL) {
 			for (int j = 0; connections[j] != NULL; j++) {
-				rc += disconnect_ports(ports[i], connections[j]);
+				rc += disconnect_ports(connections[j], ports[i]);
 			}
 			jack_free(connections);
 		} 
