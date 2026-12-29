@@ -123,17 +123,24 @@ int disconnect_all(void) {
 int connect_all(void) {
 	const char **i_ports;
 	const char **o_ports;
-	const char **port;
 
 	/* AUDIO ports */
 	i_ports = jack_get_ports(client, NULL, JACK_DEFAULT_AUDIO_TYPE, JackPortIsInput);
 	o_ports = jack_get_ports(client, NULL, JACK_DEFAULT_AUDIO_TYPE, JackPortIsOutput);
 
 	if (i_ports && o_ports) {
-		for (int i = 0; (i_ports[i] != NULL) && (o_ports[i] != NULL); i++) {
-			connect_ports(o_ports[i], i_ports[i]);
+		int in = 0;
+		for (int out = 0; (i_ports[in] != NULL) && (o_ports[out] != NULL); out++) {
+			jack_port_t *port = jack_port_by_name(client, o_ports[out]);
+			if (port == NULL || (jack_port_flags(port) & JackPortIsPhysical)) {
+				continue;
+			}
+			connect_ports(o_ports[out], i_ports[in]);
+			in++;
 		}
 	}
+	jack_free(i_ports);
+	jack_free(o_ports);
 
 	/* MIDI ports */
 	i_ports = jack_get_ports(client, NULL, JACK_DEFAULT_MIDI_TYPE, JackPortIsInput);
