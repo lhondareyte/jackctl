@@ -146,12 +146,17 @@ int connect_all(void) {
 	i_ports = jack_get_ports(client, NULL, JACK_DEFAULT_MIDI_TYPE, JackPortIsInput);
 	o_ports = jack_get_ports(client, NULL, JACK_DEFAULT_MIDI_TYPE, JackPortIsOutput);
 
-	if (i_ports && o_ports) {
-		for (int i = 0; (i_ports[i] != NULL) && (o_ports[i] != NULL); i++) {
-			connect_ports(o_ports[i], i_ports[i]);
+ 	if (i_ports && o_ports) {
+		int out = 0;
+		for (int in = 0; (i_ports[in] != NULL) && (o_ports[out] != NULL); in++) {
+			jack_port_t *port = jack_port_by_name(client, i_ports[in]);
+			if (port == NULL || (jack_port_flags(port) & JackPortIsPhysical)) {
+				continue;
+			}
+			connect_ports(o_ports[out], i_ports[in]);
+			in++;
 		}
 	}
-
 	jack_free(i_ports);
 	jack_free(o_ports);
 	return 0;
