@@ -154,7 +154,7 @@ int connect_all(void) {
 				continue;
 			}
 			connect_ports(o_ports[out], i_ports[in]);
-			in++;
+			out++;
 		}
 	}
 	jack_free(i_ports);
